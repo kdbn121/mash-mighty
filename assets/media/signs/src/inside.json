@@ -1,0 +1,58 @@
+{
+ "title": "What is *inside*",
+ "sub": "Six kinds of help. One router picks for you.",
+ "rows": [
+  [
+   {
+    "title": "Stack skills",
+    "lines": [
+     "45 stacks: review, tests, fixes"
+    ],
+    "number": "180",
+    "color": "orange"
+   },
+   {
+    "title": "Task skills",
+    "lines": [
+     "video, web, writing, business"
+    ],
+    "number": "146",
+    "color": "gold"
+   },
+   {
+    "title": "Core skills",
+    "lines": [
+     "the router and short answers"
+    ],
+    "number": "2",
+    "color": "green"
+   }
+  ],
+  [
+   {
+    "title": "Agents",
+    "lines": [
+     "reviewers and specialists"
+    ],
+    "number": "77",
+    "color": "aqua"
+   },
+   {
+    "title": "Commands",
+    "lines": [
+     "check, start, make"
+    ],
+    "number": "119",
+    "color": "blue"
+   },
+   {
+    "title": "Hooks",
+    "lines": [
+     "stop dangerous commands, find passwords"
+    ],
+    "number": "4",
+    "color": "orange"
+   }
+  ]
+ ]
+}

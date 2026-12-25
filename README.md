@@ -61,6 +61,8 @@ node demo/playground.mjs     # then open http://localhost:4327
 
 ## What's inside
 
+![180 stack skills, 146 task skills, 2 core skills, 77 agents, 119 commands, 4 hooks](assets/media/signs/inside.jpg)
+
 | Part | Count | Highlights |
 |---|---|---|
 | Stack skills | 180 | patterns, review, testing and build-fix for 45 stacks: TypeScript, React, Next.js, Vue, Angular, Svelte, Node, NestJS, Python, Django, FastAPI, Flask, Tkinter, PyTorch, pandas, Spring, Kotlin, Swift, Flutter, React Native, Go, Rust, C/C++, .NET, Laravel, Rails, PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase, Docker, Kubernetes, Terraform, GitHub Actions, AWS, Vercel, Tailwind, Electron, MATLAB, LaTeX |
@@ -99,6 +101,8 @@ Copy `skills/mash-mighty` (and optionally `skills/mashwood-mode`) into your agen
 
 ## Use
 
+![What you type and what you get: fix the build, 30s reel, song.mp3, bakery in Leeds](assets/media/signs/say.jpg)
+
 | You type | What happens |
 |---|---|
 | `/mash-mighty fix the build` | MASHWOOD > stack build-fix skill > best match |
@@ -135,3 +139,9 @@ LICENSE           MIT
 ## License
 
 [MIT](LICENSE) © 2026 MASH. Free to use, change and share. Keep the copyright notice.
+
+<!-- sign:start -->
+![MASHWOOD CREATIONS, in fire coloured glass over broken blue glass](assets/media/signs/signature.jpg)
+
+The glass film and signs on this page are made with [`mash-tube-glass-effect-promo`](https://github.com/kdbn121/mash-mighty/tree/main/skills/mash-tube-glass-effect-promo).
+<!-- sign:end -->

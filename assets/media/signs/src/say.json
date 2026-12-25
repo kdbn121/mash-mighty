@@ -1,0 +1,34 @@
+{
+ "title": "Just *say it*",
+ "sub": "What you type, and what you get.",
+ "signs": [
+  {
+   "title": "fix the build",
+   "lines": [
+    "Finds your stack and repairs it."
+   ],
+   "color": "orange"
+  },
+  {
+   "title": "30s reel about our app",
+   "lines": [
+    "Script, scenes, voice, captions."
+   ],
+   "color": "gold"
+  },
+  {
+   "title": "song.mp3",
+   "lines": [
+    "Timed Bangla words."
+   ],
+   "color": "green"
+  },
+  {
+   "title": "bakery in Leeds",
+   "lines": [
+    "A complete website."
+   ],
+   "color": "aqua"
+  }
+ ]
+}
