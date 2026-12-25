@@ -9,6 +9,24 @@
 ![Agents](https://img.shields.io/badge/agents-77-f97316)
 ![Commands](https://img.shields.io/badge/commands-118-22c55e)
 
+<!-- space:start -->
+## Step inside
+
+https://github.com/user-attachments/assets/b5cfd44c-3a5d-46a0-8b1b-a6347da582ce
+
+Turn the sound on. 24 seconds. [Download it in full size](https://github.com/kdbn121/mash-mighty/raw/main/assets/media/space.mp4).
+
+| | |
+|---|---|
+| ![A galaxy of 327 stars turns slowly](assets/media/space-1.webp) | ![The stars fly together and spell nextjs-build-fix inside a target](assets/media/space-2.webp) |
+| **1. 327 skills**<br>Every star is a skill: code, web, video, Bangla, research, business. | **2. It locks on**<br>You ask in your own words. It compares the skills that fit and keeps one. |
+| ![The real search page floats in space and shows matching tools](assets/media/space-3.webp) | ![A glowing shield with a tick](assets/media/space-4.webp) |
+| **3. Search it yourself**<br>The playground lets you look through every tool before you install. | **4. A guard on duty**<br>Risky commands are stopped or asked about first. |
+
+The light shapes are drawn. The floating screen is the real one, with real clicks.
+
+<!-- space:end -->
+
 ## Watch it
 
 https://github.com/user-attachments/assets/f554ef6f-009a-4247-a7ff-a767bc5fb096
