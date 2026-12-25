@@ -1,27 +1,50 @@
 # MASH-mighty
 
+![A reel of 327 skill names spins and stops on the right one for each request](assets/media/hero.webp)
+
+**The Triad toolkit for AI agents: short answers, proven playbooks, best skill wins.**
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Skills](https://img.shields.io/badge/skills-327-6366f1)
 ![Agents](https://img.shields.io/badge/agents-77-f97316)
 ![Commands](https://img.shields.io/badge/commands-118-22c55e)
 
-**The Triad toolkit for AI agents: mashwood answers, proven playbooks, best skill wins.**
+## Watch it
 
-![MASH-mighty Triad pipeline](assets/triad.png)
+[![Play the film](assets/media/poster.jpg)](assets/media/film.mp4)
 
-MASH-mighty runs every prompt through three fixed stages:
+**[Play the film](assets/media/film.mp4)** (1 minute, no sound).
+
+## Every prompt goes through three stages
+
+![Stage 1 drops the padding from a long reply. Stage 2 opens the toolbox of 522 tools. Stage 3 compares four and keeps one](assets/media/triad.webp)
 
 | Stage | What it does |
 |---|---|
-| **1. MASHWOOD** (always first) | Shortest reply that keeps every fact, error, path, number and command. Levels: TIGHT, STANDARD, BARE. Fewer tokens, faster reading. |
-| **2. FORGE** | Picks the right tool from the MASH-mighty toolkit: 327 skills, 77 agents, 118 commands. |
-| **3. SELECT** | Compares FORGE's pick with every other skill, plugin and tool the agent has (fit, access, freshness, depth, cost). The best one wins; the MASH-mighty DONE check still applies. |
+| **1. MASHWOOD** (always first) | Shortest reply that keeps every fact, error, path, number and command. Levels: TIGHT, STANDARD, BARE. |
+| **2. FORGE** | Picks the right tool from 327 skills, 77 agents and 118 commands. |
+| **3. SELECT** | Compares that pick with every other skill, plugin and tool the agent has (fit, access, freshness, depth, cost). The best one wins. |
 
 Every reply opens with a trace, so you see what ran:
 
 ```
 Triad: MASHWOOD bare > FORGE nextjs-build-fix > SELECT nextjs-build-fix
 ```
+
+## Try it before you install
+
+```bash
+node demo/playground.mjs     # then open http://localhost:4327
+```
+
+| Find a tool | Safety guard |
+|---|---|
+| ![Searching the toolbox for video and react](assets/media/find.webp) | ![A safe command passes, a risky push asks first, and wiping the home folder is blocked](assets/media/guard.webp) |
+| Search every skill, agent and command. | The real guard. Commands are checked, never run. |
+
+**Left a password in your code?** The secret scan points to the line.
+
+![A password in a config file is found on line 3](assets/media/scan.webp)
 
 ## What's inside
 
@@ -82,7 +105,8 @@ agents/           77 agents
 commands/         118 commands
 hooks/            hooks.json
 scripts/hooks/    triad-context.js, guard-bash.js, secret-scan.js
-assets/           triad.svg, triad.png
+assets/media/     film and moving pictures
+demo/             playground, and the code that films it
 LICENSE           MIT
 ```
 

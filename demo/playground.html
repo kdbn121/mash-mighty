@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MASH-mighty playground</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#fff;color:#17110f;font:16px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:28px;padding:18px 32px;border-bottom:3px solid #17110f}header strong{font-size:22px;letter-spacing:-.02em}
+[role=tablist]{display:flex;gap:6px}[role=tab]{font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border:0;border-radius:6px;background:none;color:#17110f;cursor:pointer}[role=tab]:hover{background:#f3e4df}[role=tab][aria-selected=true]{background:#e3211a;color:#fff}
+main{padding:26px 32px}input,textarea{width:100%;font:500 21px Inter,system-ui,sans-serif;padding:15px 18px;border:3px solid #17110f;border-radius:8px;background:#fff;color:inherit}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:4px solid #e3211a55;outline-offset:1px}
+#count{margin:14px 0;font-weight:600}#list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#list button{text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid #17110f;border-radius:8px;padding:14px 16px;cursor:pointer;min-height:104px}#list button:hover{background:#fff1ec}#list b{display:block;font:700 17px "Space Mono",ui-monospace,monospace;margin-bottom:5px}#list span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px}
+.k{float:right;font-size:12.5px;font-weight:600;color:#7a5f57}dialog{border:3px solid #17110f;border-radius:10px;padding:28px;max-width:620px;width:92vw;margin:auto;color:inherit}dialog::backdrop{background:#17110fb0}dialog h2{font:700 27px "Space Mono",ui-monospace,monospace;margin-bottom:12px}dialog code{display:block;margin:18px 0;padding:13px 16px;background:#17110f;color:#fff;border-radius:6px;font:15px "Space Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.go{font:700 16px Inter,system-ui,sans-serif;background:#e3211a;color:#fff;border:0;border-radius:7px;padding:13px 22px;cursor:pointer}.go:hover{background:#c11711}
+.cmd{display:flex;gap:12px}.cmd input,textarea{font-family:"Space Mono",ui-monospace,monospace;font-size:19px;background:#17110f;color:#fff}textarea{height:160px;margin-bottom:12px;display:block}
+.out{margin-top:20px;border:3px solid;border-radius:10px;padding:34px 40px;min-height:330px;font-size:25px}.out:empty{border-color:#d9cbc6}.out b{display:block;font-size:92px;line-height:1.05;letter-spacing:-.04em;margin-bottom:14px}#so{min-height:250px}.deny{background:#e3211a;color:#fff;border-color:#e3211a}.ask{background:#ffc531;border-color:#ffc531}.allow{background:#c9f0d4;border-color:#c9f0d4}.note{margin-top:14px;color:#5d4a44}
+@media(max-width:800px){#list{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style>
+<header><strong>MASH-mighty</strong><div role="tablist"><button role="tab" id="t-find" aria-selected="true">Find a tool</button><button role="tab" id="t-guard" aria-selected="false">Safety guard</button><button role="tab" id="t-scan" aria-selected="false">Secret scan</button></div></header>
+<main><section id="p-find"><input id="q" aria-label="Search the tools" placeholder="Search skills, agents and commands"><p id="count"></p><div id="list"></div></section>
+<section id="p-guard" hidden><form class="cmd" id="g"><input id="gi" aria-label="Command to check" placeholder="Type a command. It is checked, never run." autocomplete="off" spellcheck="false"><button class="go">Check</button></form><div class="out" id="go" role="status"></div><p class="note">This is the same guard the agent meets before every shell command.</p></section>
+<section id="p-scan" hidden><form id="s"><textarea id="si" aria-label="Code to scan" placeholder="Paste some code" spellcheck="false"></textarea><button class="go">Scan</button></form><div class="out" id="so" role="status"></div></section></main>
+<dialog id="d"><h2 id="dn"></h2><p id="du"></p><code id="dc"></code><button class="go" id="dx">Close</button></dialog>
+<script>
+const $ = (s) => document.querySelector(s); let tools = [];
+const start = (t) => t.kind === 'agent' ? `Agent: ${t.name}` : `/mash-mighty:${t.name}`;
+function show() {
+  const w = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean), hit = tools.map((t) => { const n = t.name.replace(/-/g, ' '), all = `${n} ${t.use}`.toLowerCase(); return [w.every((x) => all.includes(x)) ? 1 + w.filter((x) => n.includes(x)).length * 2 + (t.kind === 'skill') : 0, t]; }).filter((x) => x[0]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  $('#count').textContent = w.length ? `${hit.length} of ${tools.length} tools match` : `${tools.length} tools: ${['skill', 'agent', 'command'].map((k) => `${tools.filter((t) => t.kind === k).length} ${k}s`).join(', ')}`;
+  $('#list').replaceChildren(...hit.slice(0, 60).map((t) => { const b = document.createElement('button'), k = document.createElement('i'), n = document.createElement('b'), u = document.createElement('span'); k.className = 'k'; k.textContent = t.kind; n.textContent = t.name; u.textContent = t.use; b.append(k, n, u); b.onclick = () => { $('#dn').textContent = t.name; $('#du').textContent = t.use; $('#dc').textContent = start(t); $('#d').showModal(); }; return b; }));
+}
+$('#q').oninput = show; $('#dx').onclick = () => $('#d').close();
+for (const [i, o] of [['#gi', '#go'], ['#si', '#so']]) $(i).oninput = () => { $(o).className = 'out'; $(o).replaceChildren(); };
+const T = ['find', 'guard', 'scan']; T.forEach((n) => { $(`#t-${n}`).onclick = () => T.forEach((m) => { $(`#t-${m}`).ariaSelected = String(m === n); $(`#p-${m}`).hidden = m !== n; }); });
+const ask = (form, url, from, to) => { $(form).onsubmit = async (e) => { e.preventDefault(); const r = await (await fetch(url, { method: 'POST', body: $(from).value })).json(), b = document.createElement('b'), p = document.createElement('span'); b.textContent = { deny: url === '/scan' ? 'Found one' : 'Blocked', ask: 'Asks you first', allow: 'Fine' }[r.verdict]; p.textContent = r.why; $(to).className = `out ${r.verdict}`; $(to).replaceChildren(b, p); }; };
+ask('#g', '/guard', '#gi', '#go'); ask('#s', '/scan', '#si', '#so');
+fetch('/tools').then((r) => r.json()).then((t) => { tools = t; show(); });
+</script></html>
