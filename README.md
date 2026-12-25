@@ -1,41 +1,26 @@
 # MASH-mighty
 
-![A reel of 327 skill names spins and stops on the right one for each request](assets/media/hero.webp)
+![328 skills. One wins. Written in blue and fire coloured glass over a structure of broken glass](assets/media/hero.webp)
 
 **The Triad toolkit for AI agents: short answers, proven playbooks, best skill wins.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Skills](https://img.shields.io/badge/skills-328-6366f1)
-![Agents](https://img.shields.io/badge/agents-77-f97316)
+![Agents](https://img.shields.io/badge/agents-77-38bdf8)
 ![Commands](https://img.shields.io/badge/commands-119-22c55e)
 
-<!-- space:start -->
-## Step inside
-
-https://github.com/user-attachments/assets/b5cfd44c-3a5d-46a0-8b1b-a6347da582ce
-
-Turn the sound on. 24 seconds. [Download it in full size](https://github.com/kdbn121/mash-mighty/raw/main/assets/media/space.mp4).
-
-| | |
-|---|---|
-| ![A galaxy of 327 stars turns slowly](assets/media/space-1.webp) | ![The stars fly together and spell nextjs-build-fix inside a target](assets/media/space-2.webp) |
-| **1. 327 skills**<br>Every star is a skill: code, web, video, Bangla, research, business. | **2. It locks on**<br>You ask in your own words. It compares the skills that fit and keeps one. |
-| ![The real search page floats in space and shows matching tools](assets/media/space-3.webp) | ![A glowing shield with a tick](assets/media/space-4.webp) |
-| **3. Search it yourself**<br>The playground lets you look through every tool before you install. | **4. A guard on duty**<br>Risky commands are stopped or asked about first. |
-
-The light shapes are drawn. The floating screen is the real one, with real clicks.
-
-<!-- space:end -->
-
+<!-- film:start -->
 ## Watch it
 
-https://github.com/user-attachments/assets/f554ef6f-009a-4247-a7ff-a767bc5fb096
+https://github.com/user-attachments/assets/0397f17e-a4a9-421b-ba8b-251e93f65a47
 
-1 minute, no sound. [Download it in full size](https://github.com/kdbn121/mash-mighty/raw/main/assets/media/film.mp4).
+Turn the sound on. 52 seconds. The search page is the real one, with real clicks. [Download it in full size](https://github.com/kdbn121/mash-mighty/raw/main/assets/media/glass-film.mp4).
+
+<!-- film:end -->
 
 ## Every prompt goes through three stages
 
-![Stage 1 drops the padding from a long reply. Stage 2 opens the toolbox of 522 tools. Stage 3 compares four and keeps one](assets/media/triad.webp)
+![Three glass signs on a metal wall: MASHWOOD gives short answers, FORGE picks from the toolbox, SELECT keeps the best one](assets/media/triad.webp)
 
 | Stage | What it does |
 |---|---|
@@ -49,11 +34,15 @@ Every reply opens with a trace, so you see what ran:
 Triad: MASHWOOD bare > FORGE nextjs-build-fix > SELECT nextjs-build-fix
 ```
 
-## New: glass promo films
+## New: glass promo films with glass letters
 
-![Broken blue glass, a click, ribbed light and the words mash-tube-glass-effect-promo on a frosted pane](assets/media/glass-promo.webp)
+![Solid glass letters in blue, fire, red, orange, silver and chrome over a structure of broken glass](assets/media/glass-promo.webp)
 
-`/mash-mighty:mash-tube-glass-effect-promo` makes a film like this one for your own repo, app, website or channel: real 3D glass, a moving mouse, your real screen inside and glass sound. [Watch it with sound](assets/media/glass-promo.mp4).
+`/mash-mighty:mash-tube-glass-effect-promo` makes a film like the one at the top for your own repo, app, website or channel: real 3D glass, a moving mouse, your real screen inside and glass sound. [Watch it with sound](assets/media/glass-promo.mp4).
+
+Pick a letter style and a colour for each line. Bangla and other scripts work too.
+
+![The nine letter styles: crystal, steel, chisel, gloss, frost, edge, vision, shatter and ribbed](skills/mash-tube-glass-effect-promo/references/letter-styles.jpg)
 
 ## Try it before you install
 

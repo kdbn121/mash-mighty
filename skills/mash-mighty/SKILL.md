@@ -34,7 +34,7 @@ Load `references/mashwood-mode.md` and apply it before anything else, to every r
    - 119 commands: `check-STACK`, `start-TASK` and `mash-tube-glass-effect-promo`.
 4. With no toolkit installed, use the playbooks in `references/forge-playbooks.md`.
 5. Note any other installed skill library or plugin that offers a specialised component for the same intent. These become candidates for Stage 3.
-6. **Glass promo film** intent (glass effect, glassmorphism or futuristic glass video; a promo, demo or intro film for a repo, app, website, channel or product; "make my README live"; a demo with a moving mouse and clicks) -> `mash-tube-glass-effect-promo` is primary. It films the real screen, puts it in 3D glass and adds glass sound. Songs and lyrics stay with `bangla-music-subtitles` and `music-sync-cuts`.
+6. **Glass promo film** intent (glass effect, glassmorphism or futuristic glass video; glass or 3D text effect for a name or title; a promo, demo or intro film for a repo, app, website, channel or product; "make my README live"; a demo with a moving mouse and clicks) -> `mash-tube-glass-effect-promo` is primary. It films the real screen, puts it in 3D glass and adds glass sound. Songs and lyrics stay with `bangla-music-subtitles` and `music-sync-cuts`.
 
 ## Stage 3: SELECT (cross-check, best one wins)
 

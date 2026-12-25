@@ -1,6 +1,6 @@
 {
   "name": "mash-mighty",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "MASH-mighty Triad toolkit. MASHWOOD output first, FORGE playbooks, SELECT the best skill. 328 skills, 77 agents, 119 commands and safety hooks for engineering, web, video, Bangla, AI, research, business and content work.",
   "author": { "name": "MASH" },
   "license": "MIT",

@@ -176,7 +176,7 @@
 | `mongodb-patterns` | Idiomatic MongoDB patterns and structure. Use when writing or designing MongoDB code (mongoose or mongodb driver). |
 | `mongodb-review` | Review MongoDB code for correctness, security, performance and idiom with severity labels. Use on any MongoDB change (mongoose or mongodb driver). |
 | `mongodb-testing` | Write and fix MongoDB tests with app tests with memory server. Use when adding tests or raising coverage in MongoDB projects. |
-| `mash-tube-glass-effect-promo` | Glass effect promo film for a repo, app, website, channel or song: real 3D broken glass, ribbed light, frosted panes, moving mouse with clicks, the real screen inside, thick glass letters, glass sound. MP4, moving pictures and a link card. No red, no stock pictures. Run `scripts/glassfilm.py`. |
+| `mash-tube-glass-effect-promo` | Glass effect promo film for a repo, app, website, channel or song: real 3D broken glass, 3D glass text in 9 styles and any colour (red, orange, gold, silver, chrome, rainbow), glass signs on a metal wall, moving mouse with clicks, the real screen inside, glass sound. Bangla too. MP4, moving pictures, still boards and a link card. No stock pictures. Run `scripts/glassfilm.py`. |
 | `motion-graphics-code` | Create animated titles, charts and explainers with code-based video tools. |
 | `music-sync-cuts` | Cut video to the beat of a music track. |
 | `mysql-build-fix` | Fix MySQL build, type, lint and runtime errors with minimal changes. Use when a MySQL build or check fails. |
