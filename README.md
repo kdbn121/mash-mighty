@@ -11,9 +11,9 @@
 
 ## Watch it
 
-[![Play the film](assets/media/poster.jpg)](assets/media/film.mp4)
+https://github.com/user-attachments/assets/f554ef6f-009a-4247-a7ff-a767bc5fb096
 
-**[Play the film](assets/media/film.mp4)** (1 minute, no sound).
+1 minute, no sound. [Download it in full size](https://github.com/kdbn121/mash-mighty/raw/main/assets/media/film.mp4).
 
 ## Every prompt goes through three stages
 
