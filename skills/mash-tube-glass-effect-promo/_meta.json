@@ -1,0 +1,44 @@
+{
+  "author": "MASHWOOD CREATIONS",
+  "capabilities": [
+    "glass-promo-film",
+    "live-screen-filming",
+    "mouse-and-click-effects",
+    "3d-glass-letters",
+    "glass-sound",
+    "readme-moving-pictures",
+    "link-card"
+  ],
+  "category": "video",
+  "created_at": "2026-12-25",
+  "description": "Glass effect promo films for repos, apps, websites, channels and songs: real 3D glass, ribbed light, frosted panes, moving mouse, the real screen inside, glass sound. MP4, moving pictures and a link card",
+  "entry": "SKILL.md",
+  "id": 0,
+  "license": "MIT",
+  "name": "mash-tube-glass-effect-promo",
+  "platform": "minimax",
+  "references": [
+    "references/glass-look.md"
+  ],
+  "scripts": [
+    "scripts/glassfilm.py",
+    "scripts/glass3d.py",
+    "scripts/loops.py",
+    "scripts/sound.py"
+  ],
+  "tags": [
+    "video",
+    "promo",
+    "glass",
+    "glassmorphism",
+    "animation",
+    "demo",
+    "readme",
+    "youtube",
+    "bangla",
+    "mash"
+  ],
+  "updated_at": 1798207200000,
+  "validation_status": "ready",
+  "version": "1.0.0"
+}

@@ -26,14 +26,15 @@ Load `references/mashwood-mode.md` and apply it before anything else, to every r
 
 ## Stage 2: FORGE (MASH-mighty toolkit)
 
-1. Name the intent in a few words (fix errors, review, secure, build feature, fix bug, refactor, test, ship, video, subtitles, website, research, write, market, present).
+1. Name the intent in a few words (fix errors, review, secure, build feature, fix bug, refactor, test, ship, video, glass promo film, subtitles, website, research, write, market, present).
 2. Detect the stack from files (package.json, pyproject.toml, go.mod, Cargo.toml, pubspec.yaml, *.csproj, *.tex and so on).
 3. Pick from the MASH-mighty toolkit, listed in `references/catalog.md`:
-   - 327 skills: 180 stack skills (`STACK-patterns`, `STACK-review`, `STACK-testing`, `STACK-build-fix` for 45 stacks) and 145 task skills (media and video, web, engineering, AI, research, business, content, Bangla, documents, operations, teaching).
+   - 328 skills: 180 stack skills (`STACK-patterns`, `STACK-review`, `STACK-testing`, `STACK-build-fix` for 45 stacks) and 146 task skills (media and video, glass promo films, web, engineering, AI, research, business, content, Bangla, documents, operations, teaching).
    - 77 agents: 45 stack reviewers plus 32 role specialists.
-   - 118 commands: `check-STACK` and `start-TASK`.
+   - 119 commands: `check-STACK`, `start-TASK` and `mash-tube-glass-effect-promo`.
 4. With no toolkit installed, use the playbooks in `references/forge-playbooks.md`.
 5. Note any other installed skill library or plugin that offers a specialised component for the same intent. These become candidates for Stage 3.
+6. **Glass promo film** intent (glass effect, glassmorphism or futuristic glass video; a promo, demo or intro film for a repo, app, website, channel or product; "make my README live"; a demo with a moving mouse and clicks) -> `mash-tube-glass-effect-promo` is primary. It films the real screen, puts it in 3D glass and adds glass sound. Songs and lyrics stay with `bangla-music-subtitles` and `music-sync-cuts`.
 
 ## Stage 3: SELECT (cross-check, best one wins)
 

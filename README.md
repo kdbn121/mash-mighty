@@ -5,9 +5,9 @@
 **The Triad toolkit for AI agents: short answers, proven playbooks, best skill wins.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Skills](https://img.shields.io/badge/skills-327-6366f1)
+![Skills](https://img.shields.io/badge/skills-328-6366f1)
 ![Agents](https://img.shields.io/badge/agents-77-f97316)
-![Commands](https://img.shields.io/badge/commands-118-22c55e)
+![Commands](https://img.shields.io/badge/commands-119-22c55e)
 
 <!-- space:start -->
 ## Step inside
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/f554ef6f-009a-4247-a7ff-a767bc5fb096
 | Stage | What it does |
 |---|---|
 | **1. MASHWOOD** (always first) | Shortest reply that keeps every fact, error, path, number and command. Levels: TIGHT, STANDARD, BARE. |
-| **2. FORGE** | Picks the right tool from 327 skills, 77 agents and 118 commands. |
+| **2. FORGE** | Picks the right tool from 328 skills, 77 agents and 119 commands. |
 | **3. SELECT** | Compares that pick with every other skill, plugin and tool the agent has (fit, access, freshness, depth, cost). The best one wins. |
 
 Every reply opens with a trace, so you see what ran:
@@ -48,6 +48,12 @@ Every reply opens with a trace, so you see what ran:
 ```
 Triad: MASHWOOD bare > FORGE nextjs-build-fix > SELECT nextjs-build-fix
 ```
+
+## New: glass promo films
+
+![Broken blue glass, a click, ribbed light and the words mash-tube-glass-effect-promo on a frosted pane](assets/media/glass-promo.webp)
+
+`/mash-mighty:mash-tube-glass-effect-promo` makes a film like this one for your own repo, app, website or channel: real 3D glass, a moving mouse, your real screen inside and glass sound. [Watch it with sound](assets/media/glass-promo.mp4).
 
 ## Try it before you install
 
@@ -69,10 +75,10 @@ node demo/playground.mjs     # then open http://localhost:4327
 | Part | Count | Highlights |
 |---|---|---|
 | Stack skills | 180 | patterns, review, testing and build-fix for 45 stacks: TypeScript, React, Next.js, Vue, Angular, Svelte, Node, NestJS, Python, Django, FastAPI, Flask, Tkinter, PyTorch, pandas, Spring, Kotlin, Swift, Flutter, React Native, Go, Rust, C/C++, .NET, Laravel, Rails, PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase, Docker, Kubernetes, Terraform, GitHub Actions, AWS, Vercel, Tailwind, Electron, MATLAB, LaTeX |
-| Task skills | 145 | **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
+| Task skills | 146 | **mash-tube-glass-effect-promo (new)**, **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
 | Core skills | 2 | `mash-mighty` (Triad router), `mashwood-mode` |
 | Agents | 77 | 45 stack reviewers + 32 specialists (architect, security guardian, video producer, subtitle specialist, web builder, research scientist, academic editor, grant advisor and more) |
-| Commands | 118 | `check-STACK` (build + tests + review) and `start-TASK` (launch a workflow) |
+| Commands | 119 | `check-STACK` (build + tests + review), `start-TASK` (launch a workflow) and `mash-tube-glass-effect-promo` |
 | Hooks | 4 | Triad reminder each prompt, shell safety guard (blocks disk wipes, asks before force-push or DROP), secret scan after file edits |
 
 Full list: [`skills/mash-mighty/references/catalog.md`](skills/mash-mighty/references/catalog.md)
@@ -91,6 +97,14 @@ Full list: [`skills/mash-mighty/references/catalog.md`](skills/mash-mighty/refer
 2. Open **Settings > Plugins > Add > Upload a plugin** and choose the file.
 3. In a new chat type `/mash-mighty`.
 
+### MiniMax (MiniMax Code, Mini-Agent, MiniMax Agent)
+MiniMax Code reads skills from `~/.agents/skills` and `~/.claude/skills`. Windows PowerShell:
+```
+git clone https://github.com/kdbn121/mash-mighty.git
+Copy-Item -Recurse mash-mighty\skills\* $HOME\.agents\skills\
+```
+Mac and Linux: `cp -R mash-mighty/skills/* ~/.agents/skills/`
+
 ### Just the router skill (any agent that reads SKILL.md)
 Copy `skills/mash-mighty` (and optionally `skills/mashwood-mode`) into your agent's skills folder, for example `~/.claude/skills/`.
 
@@ -103,6 +117,7 @@ Copy `skills/mash-mighty` (and optionally `skills/mashwood-mode`) into your agen
 | `/mash-mighty:start-bangla-music-subtitles song.mp3` | Timed Bangla SRT or karaoke ASS |
 | `/mash-mighty:start-one-prompt-website bakery in Leeds` | Complete responsive site |
 | `/mash-mighty:check-nextjs` | Build, tests and review for a Next.js app |
+| `/mash-mighty:mash-tube-glass-effect-promo my app` | A glass promo film with your real screen, a moving mouse and glass sound |
 | `/mash-mighty:start-search-console-questions mysite.com` | Question regex + ranked content plan from real Google queries |
 | `/mash-mighty:start-animated-premium-website law firm in Manchester` | Agency-level animated site, deploy-ready |
 | `mashwood tight` / `mashwood standard` / `mashwood bare` | Change reply length |
@@ -118,9 +133,9 @@ Copy `skills/mash-mighty/references/project-profiles-template.md` to `project-pr
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
-skills/           327 skills (one folder each, SKILL.md inside)
+skills/           328 skills (one folder each, SKILL.md inside)
 agents/           77 agents
-commands/         118 commands
+commands/         119 commands
 hooks/            hooks.json
 scripts/hooks/    triad-context.js, guard-bash.js, secret-scan.js
 assets/media/     film and moving pictures

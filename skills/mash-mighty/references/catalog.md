@@ -1,6 +1,6 @@
 # MASH-mighty catalogue
 
-327 skills, 77 agents, 118 commands.
+328 skills, 77 agents, 119 commands.
 
 ## Skills
 
@@ -176,6 +176,7 @@
 | `mongodb-patterns` | Idiomatic MongoDB patterns and structure. Use when writing or designing MongoDB code (mongoose or mongodb driver). |
 | `mongodb-review` | Review MongoDB code for correctness, security, performance and idiom with severity labels. Use on any MongoDB change (mongoose or mongodb driver). |
 | `mongodb-testing` | Write and fix MongoDB tests with app tests with memory server. Use when adding tests or raising coverage in MongoDB projects. |
+| `mash-tube-glass-effect-promo` | Glass effect promo film for a repo, app, website, channel or song: real 3D broken glass, ribbed light, frosted panes, moving mouse with clicks, the real screen inside, thick glass letters, glass sound. MP4, moving pictures and a link card. No red, no stock pictures. Run `scripts/glassfilm.py`. |
 | `motion-graphics-code` | Create animated titles, charts and explainers with code-based video tools. |
 | `music-sync-cuts` | Cut video to the beat of a music track. |
 | `mysql-build-fix` | Fix MySQL build, type, lint and runtime errors with minimal changes. Use when a MySQL build or check fails. |
@@ -538,3 +539,4 @@
 | `start-voiceover-script` | Start the voiceover script workflow now on $ARGUMENTS. |
 | `start-web-performance` | Start the web performance workflow now on $ARGUMENTS. |
 | `start-write-tests` | Start the write tests workflow now on $ARGUMENTS. |
+| `mash-tube-glass-effect-promo` | Glass effect promo film with a moving mouse from $ARGUMENTS. |

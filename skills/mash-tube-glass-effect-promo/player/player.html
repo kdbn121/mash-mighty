@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>Glass film</title><style>
+@font-face{font-family:Archivo;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}@font-face{font-family:'Space Mono';src:url(space-mono.woff2);font-weight:700}@font-face{font-family:'Baloo Da';src:url(baloo-da.woff2);font-weight:400 800}
+*{box-sizing:border-box;margin:0}body{width:1600px;height:900px;overflow:hidden;background:#020818;color:#f2fbff;font-family:Archivo,'Baloo Da',sans-serif}canvas,#ui{position:absolute;inset:0;width:1600px;height:900px}
+.pane{position:absolute;border-radius:26px;background:linear-gradient(135deg,#ffffff3d,#9fdcff14 38%,#0b3a7a2e 70%,#7fe9ff33);backdrop-filter:blur(16px) saturate(1.5) brightness(.82);box-shadow:inset 1.5px 1.5px 0 #ffffffb8,inset -1.5px -1.5px 0 #5fd9ff80,inset 0 0 46px #6fc8ff2e,0 34px 80px #000a}
+#cap{left:64px;bottom:54px;padding:20px 38px 26px;font-weight:800;font-stretch:108%;font-size:76px;line-height:1.02;letter-spacing:-.03em;white-space:pre}#cap.low{font-size:30px;letter-spacing:0;padding:14px 26px 16px}
+#stage{position:absolute;inset:0;perspective:2000px}#pan{padding:16px;border-radius:30px;transform-style:preserve-3d}#pan img{display:block;width:100%;height:100%;border-radius:16px;object-fit:cover}
+#mid{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-weight:800;letter-spacing:-.03em}#mid.mono{font-family:'Space Mono','Baloo Da',monospace;letter-spacing:-.06em}
+#rim{position:absolute;inset:0;width:1600px;height:900px;transform-origin:50% 50%}
+#cur{position:absolute;left:0;top:0;width:46px;height:62px;transform-origin:4px 3px;filter:drop-shadow(0 4px 8px #0009)}.ring{position:absolute;border:4px solid #aef4ff;border-radius:50%;box-shadow:0 0 24px #35c8ff,inset 0 0 24px #35c8ff66}
+</style><canvas id="gl" width="1600" height="900"></canvas><img id="rim"><div id="ui"><div id="stage"><div class="pane" id="pan"><img></div></div><div class="pane" id="mid"></div><div class="pane" id="cap"></div><div class="ring" id="r1"></div><div class="ring" id="r2"></div><svg id="cur" viewBox="0 0 22 30"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8fe4ff"/></linearGradient></defs><path d="M2 1.5v22l5.4-5 3.6 8.6 4.2-1.8-3.6-8.4 7.4-.5z" fill="url(#gg)" stroke="#04204a" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<script>
+// Glass film: rendered glass worlds, ribbed light, frosted panes. A click sends ribs of glass across the picture and the next world comes through them. Credit: MASHWOOD CREATIONS
+const $ = (s) => document.querySelector(s), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, seg = (t, a, d) => clamp((t - a) / d), io = (k) => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, out = (k) => 1 - (1 - k) ** 4;
+const pics = new Map(); async function pic(n) { if (!pics.has(n)) { const i = new Image(); i.src = './' + n; await i.decode(); pics.set(n, i); if (pics.size > 24) pics.delete(pics.keys().next().value); } return pics.get(n); }
+const FS = `#version 300 es
+precision highp float;in vec2 v;uniform sampler2D A,B;uniform float k,t,hA,hB,zA,zB,rA,rB,dA,dB;uniform vec3 c1,c2;uniform float cool;out vec4 o;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 ribs(vec2 u,float s){float n=38.,q=u.x*n,f=fract(q),x=(floor(q)+.5+(f-.5)*-2.2)/n;float w=.52+.24*sin(x*5.+s+t*.5)+.10*sin(x*11.-t*.7+s*2.);float w2=.30+.20*sin(x*3.6+2.4+s-t*.4);
+ float g=exp(-pow((u.y-w)/.17,2.))*(.3+.8*pow(.5+.5*sin(x*4.+t*.35+s),1.5)),g2=exp(-pow((u.y-w2)/.13,2.))*(.2+.7*pow(.5+.5*sin(x*6.-t*.45+s*1.7),2.));float sh=.22+.78*pow(1.-f,1.5);sh+=.35*smoothstep(.06,0.,f);
+ return vec3(.004,.016,.05)+(c1*pow(g,1.5)*1.7+c2*pow(g2,1.4)*1.25+vec3(.75,.95,1.)*pow(g,5.)*.9)*sh;}
+vec3 hue(vec3 c,float a){vec3 K=vec3(.57735);float s=sin(a),q=cos(a);return max(vec3(0.),c*q+cross(K,c)*s+K*dot(K,c)*(1.-q));}
+vec3 world(sampler2D T,vec2 u,float hu,float z,float r,float d,float s){u=(u-.5)/z+.5;vec3 c=r>.5?ribs(u,s):texture(T,vec2(u.x,1.-u.y)).rgb;return hue(c,hu)*d;}
+void main(){vec2 u=v;float n=22.,cell=floor(u.x*n),f=fract(u.x*n),e=k*1.7-(cell/n)*.7,q=clamp(e,0.,1.);q=q*q*(3.-2.*q);float b=sin(q*3.14159);
+ vec2 w=u;w.x+=(f-.5)*-b*.16;w.y+=b*(.10*sin(cell*1.7)+.03);vec2 ca=vec2(.0012+b*.006,0.);
+ vec3 a=vec3(0.),c=vec3(0.);if(q<1.)a=vec3(world(A,w+ca,hA,zA,rA,dA,1.).r,world(A,w,hA,zA,rA,dA,1.).g,world(A,w-ca,hA,zA,rA,dA,1.).b);if(q>0.)c=vec3(world(B,w+ca,hB,zB,rB,dB,4.).r,world(B,w,hB,zB,rB,dB,4.).g,world(B,w-ca,hB,zB,rB,dB,4.).b);
+ float cut=smoothstep(q*1.02-.02,q*1.02,1.-f*.98-.01);vec3 x=q<=0.?a:q>=1.?c:mix(c,a,cut);x+=b*(vec3(.55,.92,1.)*smoothstep(.09,0.,abs(f-.02))*.8+c1*.10*(1.-f));
+ float g=dot(x,vec3(.2,.6,.2));x=mix(vec3(g),x,1.12);x=x*x*(3.-2.*min(x,1.))*.35+x*.72;x*=1.-.42*pow(length((v-.5)*vec2(1.1,1.)),2.4);x+=(h(v*997.+fract(t))-.5)*.022;if(cool>.5){x.r=min(x.r,x.g);x.b=max(x.b,x.g*.62);}o=vec4(x,1.);}`;
+let gl, U, TX, ST, starts, END;
+async function world(slot, w, t) { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, TX[slot]); if (!w || w === 'ribs') return; const n = 120, f = Math.floor(t * 24 + 1e-3) % n, i = await pic(`${w}-${String(f).padStart(3, '0')}.jpg`); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); }
+window.seek = async (T) => {
+  let i = 0; while (i < starts.length - 1 && T >= starts[i + 1]) i++; const X = ST.acts, a = X[i], p = X[Math.max(0, i - 1)], t = T - starts[i], M = 1.15, k = i ? seg(t, 0, M) : 1;
+  await world(0, p.world, T); await world(1, a.world, T);
+  Object.entries({ k: i ? k : 1, t: T, hA: p.hue || 0, hB: a.hue || 0, zA: 1.06 + (i ? p.d + t : 0) * .012, zB: 1.06 + t * .012 + (i ? 0 : .25 * (1 - out(seg(T, 0, 1.6)))), rA: +(p.world === 'ribs'), rB: +(a.world === 'ribs'), dA: p.dim || 1, dB: a.dim || 1 }).forEach(([n, v]) => gl.uniform1f(U[n], v));
+  gl.uniform1f(U.cool, ST.cool ? 1 : 0); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform3fv(U.c1, ST.c1); gl.uniform3fv(U.c2, ST.c2); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // The border of broken glass flies outwards on a click and gathers again.
+  const has = a.rim, had = i && p.rim, R = $('#rim'), fly = i ? seg(t, 0, .55) : 1, back = i ? out(seg(t, .5, .9)) : out(seg(T, .1, 1.3)), show = fly < 1 ? had : has; R.style.display = show ? 'block' : 'none';
+  if (show) { const f = Math.floor(T * 24 + 1e-3) % 120, n = `border-${String(f).padStart(3, '0')}.webp`; R.src = (await pic(n)).src; await R.decode(); const z = fly < 1 ? 1 + fly ** 2 * 1.5 : mix(1.9, 1, back); R.style.transform = `scale(${z}) rotate(${fly < 1 ? fly * 5 : (1 - back) * -7}deg)`; R.style.opacity = fly < 1 ? 1 - fly ** 3 : back; }
+  const leave = i < X.length - 1 ? 1 - io(seg(t, a.d - .3, .3)) : 1, on = (d) => out(seg(t, (i ? .55 : .5) + d, .8));
+  const C = $('#cap'); C.style.display = a.cap ? 'block' : 'none'; if (a.cap) { C.className = 'pane' + (a.low ? ' low' : ''); C.textContent = a.cap.join('\n'); C.style.lineHeight = /[^\u0000-\u024f]/.test(C.textContent) ? 1.3 : ''; const q = on(.1); C.style.opacity = q * leave; C.style.transform = `translateY(${(1 - q) * 70}px)`; C.style.fontSize = a.low ? '' : a.capSize + 'px'; }
+  const m = $('#mid'); m.style.display = a.mid ? 'flex' : 'none'; if (a.mid) { const [s, z, x, y, w, h, mono] = a.mid, q = on(0); m.className = 'pane' + (mono ? ' mono' : ''); m.textContent = s; m.style.cssText = `display:flex;white-space:pre;line-height:1.08;font-size:${z}px;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;opacity:${q * leave};transform:scale(${mix(1.5, 1, q)})`; }
+  const P = $('#pan'); P.style.display = a.panel ? 'block' : 'none'; if (a.panel) { const g = a.panel, [x, y, w, h] = g.box, q = on(0), n = g.from + Math.min(g.count - 1, Math.floor(Math.max(0, t - .9) * g.fps)), im = P.firstElementChild; im.src = (await pic(`${g.name}${String(n).padStart(4, '0')}.jpg`)).src; await im.decode();
+    P.style.cssText = `display:block;left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${q * leave};transform:translateZ(${(1 - q) * -700}px) rotateY(${mix(-34, -7 + t * 1.3, q)}deg) rotateX(${mix(14, 3, q)}deg)`; }
+  const at = (j) => X[j] && X[j].click || [1180, 420], from = i ? at(i - 1) : [1500, 820], to = at(i), last = i === X.length - 1, go = io(seg(t, a.d - 1.35, 1.1)), mx = last ? from[0] + 220 * io(seg(t, .6, 1.8)) : mix(from[0], to[0], go) + Math.sin(go * 3.14) * 40, my = last ? from[1] + 330 * io(seg(t, .6, 1.8)) : mix(from[1], to[1], go), press = Math.max(last ? 0 : seg(t, a.d - .12, .12), i ? 1 - seg(t, 0, .22) : 0);
+  $('#cur').style.transform = `translate(${mx - 4}px,${my - 3}px) scale(${1.35 - press * .35})`; $('#cur').style.opacity = a.panel ? Math.max(1 - seg(t, .3, .3), seg(t, a.d - 1.35, .3)) : 1;
+  [['#r1', 0, 560], ['#r2', .1, 300]].forEach(([s, d, z]) => { const q = i ? out(seg(t, d, .8)) : 0, [x, y] = from; $(s).style.cssText = `display:${q > 0 && q < 1 ? 'block' : 'none'};left:${x - z * q / 2}px;top:${y - z * q / 2}px;width:${z * q}px;height:${z * q}px;opacity:${1 - q}`; });
+};
+const wide = (l, font) => { const g = (wide.c ||= document.createElement('canvas').getContext('2d')); g.font = font; return Math.max(...l.map((x) => g.measureText(x).width)); };
+window.ready = (async () => {
+  await Promise.all(['800 40px Archivo', '700 40px "Space Mono"', '800 40px "Baloo Da"'].map((f) => document.fonts.load(f, 'Aঅ')));
+  const F = await (await fetch('./film.json')).json(), rgb = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255));
+  // film.json in the user's words -> what the player draws
+  ST = { c1: rgb(F.colors[0]), c2: rgb(F.colors[1]), cool: F.cool !== false, acts: F.scenes.map((q, i) => { const a = { d: q.seconds, world: q.world, rim: q.border, hue: q.hue || 0, dim: q.light || 1, low: q.small, click: q.click || [800 + (i % 3 - 1) * 150, 380 + (i % 2) * 40] };
+    if (q.text) { a.cap = q.text.split('\n'); a.capSize = Math.min(a.cap.length > 2 ? 60 : 76, Math.floor(1390 / wide(a.cap, '800 100px Archivo,"Baloo Da"') * 96)); }
+    if (q.word) { const l = q.word.split('\n'), room = l.length > 1 ? 1180 : 1040, z = Math.min(l.length > 1 ? 210 : 150, Math.floor(room / wide(l, q.mono ? '700 100px "Space Mono","Baloo Da"' : '800 100px Archivo,"Baloo Da"') * 100)); a.mid = [q.word, z, 800, l.length > 1 ? 400 : 360, Math.min(1300, wide(l, (q.mono ? '700 ' + z + 'px "Space Mono","Baloo Da"' : '800 ' + z + 'px Archivo,"Baloo Da"')) + 150), z * 1.08 * l.length + 96, q.mono]; }
+    if (q.shots) { const s = q.shots, k = Math.min(1080 / s.w, 614 / s.h), w = s.w * k, h = s.h * k; a.panel = { name: s.name, from: 0, count: s.count, fps: 15, box: [Math.min(870 - w / 2, 1500 - w), 48 + (614 - h) / 2, w + 32, h + 32] }; }
+    return a; }) };
+  gl = $('#gl').getContext('webgl2', { preserveDrawingBuffer: true, alpha: false }); const p = gl.createProgram(); [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 v;void main(){vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);v=q*.5+.5;gl_Position=vec4(q,0.,1.);}'], [gl.FRAGMENT_SHADER, FS]].forEach(([k, s]) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }); gl.linkProgram(p); gl.useProgram(p);
+  U = new Proxy({}, { get: (o, n) => o[n] ??= gl.getUniformLocation(p, n) }); TX = [0, 1].map(() => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR)); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.MIRRORED_REPEAT)); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([2, 8, 24])); return x; });
+  let x = 0; starts = ST.acts.map((a) => { const s = x; x += a.d; return s; }); END = x; return { length: x, starts };
+})();
+</script>
