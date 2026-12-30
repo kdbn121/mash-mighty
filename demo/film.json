@@ -1,0 +1,86 @@
+{
+ "title": "MASH|mighty",
+ "colors": [
+  "#0a5cff",
+  "#05ffbd"
+ ],
+ "cool": true,
+ "sound": true,
+ "scenes": [
+  {
+   "seconds": 4.6,
+   "world": "structure",
+   "big": "328 skills.\nOne wins.",
+   "style": [
+    "crystal",
+    "crystal"
+   ],
+   "color": [
+    null,
+    "fire"
+   ]
+  },
+  {
+   "seconds": 6.8,
+   "world": "metal",
+   "cards": [
+    [
+     "MASHWOOD",
+     "Short answers. Every fact stays."
+    ],
+    [
+     "FORGE",
+     "Skills, agents and commands to pick from."
+    ],
+    [
+     "SELECT",
+     "Compares them. Keeps the best one."
+    ]
+   ],
+   "cardColor": "red"
+  },
+  {
+   "seconds": 11,
+   "world": "ribs",
+   "screen": "find.mp4",
+   "text": "Search the *whole* toolbox.",
+   "accent": "orange"
+  },
+  {
+   "seconds": 3.6,
+   "world": "shield",
+   "text": "It stops\n*dangerous*\ncommands.",
+   "accent": "orange"
+  },
+  {
+   "seconds": 13.5,
+   "world": "ribs",
+   "screen": "guard.mp4",
+   "text": "Checked *before* it runs.",
+   "accent": "gold"
+  },
+  {
+   "seconds": 7.2,
+   "world": "ribs",
+   "screen": "scan.mp4",
+   "text": "Finds a *password* in your code.",
+   "accent": "red",
+   "pane": "frame"
+  },
+  {
+   "seconds": 5,
+   "world": "metal",
+   "big": "MASH\nmighty",
+   "style": [
+    "steel",
+    "crystal"
+   ],
+   "color": [
+    null,
+    "fire"
+   ],
+   "text": "Free and open source. MASHWOOD CREATIONS",
+   "small": true
+  }
+ ]
+}
