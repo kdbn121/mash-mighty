@@ -1,6 +1,6 @@
 # MASH-mighty catalogue
 
-329 skills, 77 agents, 120 commands.
+330 skills, 77 agents, 121 commands.
 
 ## Skills
 
@@ -177,6 +177,7 @@
 | `mongodb-review` | Review MongoDB code for correctness, security, performance and idiom with severity labels. Use on any MongoDB change (mongoose or mongodb driver). |
 | `mongodb-testing` | Write and fix MongoDB tests with app tests with memory server. Use when adding tests or raising coverage in MongoDB projects. |
 | `mash-tube-font-doldoldolini-style` | Karaoke and lyric videos in the approved Dol Dol look: painted couples as living pictures, golden brush title, three lyric lines that fill with gold, calm ending. New characters for every song, chosen from what the lyrics mean. Times karaoke tracks without a singer from measured times, films only changed seconds again. Bangla first. Run `scripts/doldol.py`. |
+| `mash-ai-micro-video-creator` | Idea, lyrics or .srt to one long AI music video or micro drama: story from the meaning, character sheets, prompts for every shot in Google Flow, free credits planned by day, frames carried from shot to shot, clips sorted and joined, episodes. Karaoke marker on songs only, plain subtitles on dramas. Page: https://github.com/kdbn121/mash-ai-micro-video-creator |
 | `mash-tube-glass-effect-promo` | Glass effect promo film for a repo, app, website or channel: real 3D broken glass, 3D glass text in 9 styles and any colour (red, orange, gold, silver, chrome, rainbow), glass signs on a metal wall, moving mouse with clicks, the real screen inside, the music you give it. Bangla too. MP4, moving pictures, still boards and a link card. No stock pictures. Run `scripts/glassfilm.py`. |
 | `motion-graphics-code` | Create animated titles, charts and explainers with code-based video tools. |
 | `music-sync-cuts` | Cut video to the beat of a music track. |
@@ -542,3 +543,4 @@
 | `start-write-tests` | Start the write tests workflow now on $ARGUMENTS. |
 | `mash-tube-glass-effect-promo` | Glass effect promo film with a moving mouse from $ARGUMENTS. |
 | `mash-tube-font-doldoldolini-style` | Karaoke or lyric video in the Dol Dol style with new characters from $ARGUMENTS. |
+| `mash-ai-micro-video-creator` | Long AI music video or micro drama from $ARGUMENTS. |

@@ -1,0 +1,11 @@
+{"_help": "What Google Flow allows and what it costs. Read on Google's own help pages in December 2026. Google changes this: when the price beside the Generate button is different, change it here, everything else follows.",
+ "checked": "2026-12-30",
+ "address": "https://flow.google.com/",
+ "help": "https://support.google.com/flow/answer/16526234",
+ "free_credits_a_day": 50,
+ "busy_hours_utc": [14, 17],
+ "default": "veo-lite",
+ "models": {
+  "veo-lite":   {"name": "Veo 3.1 Lite", "size": "720p", "seconds": [8], "per_clip": 10, "note": "4, 6 and 8 seconds cost the same, so always take 8. Pictures of your people (Ingredients) need 8."},
+  "omni-draft": {"name": "Omni Flash 1.2 at 360p", "size": "360p", "seconds": [10], "per_second": 1, "note": "The most seconds for free, but soft. Good for a first try."},
+  "omni-720":   {"name": "Omni Flash 1.2 at 720p", "size": "720p", "seconds": [8, 10], "per_second": 3, "note": "Has a voice you can keep the same in every clip. Costs more than double."}}}

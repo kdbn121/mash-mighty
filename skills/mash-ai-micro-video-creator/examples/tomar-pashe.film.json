@@ -1,0 +1,356 @@
+{
+ "engine": "1.1.0",
+ "title": "তোমার পাশে",
+ "kind": "song",
+ "idea": "",
+ "language": "Bangla",
+ "song": "song.mp3",
+ "times": "exact",
+ "duration": 44.256,
+ "tall": false,
+ "model": "veo-lite",
+ "people": "Bangladeshi",
+ "people_look": "very fair light skin, bright glowing complexion, beautiful well-proportioned face, clear expressive eyes, slim healthy build",
+ "style": "semi-realistic digital painting, smooth soft shading, crisp clean edges, grown-up natural proportions, deep teal and warm golden light, darker background with one soft light on the people",
+ "story": {
+  "theme": "Love is not a moment, it is a walk that goes on",
+  "logline": "A shy young woman and a quiet young man want one evening to last, and learn to carry it through ordinary days",
+  "want": "to hold on to the first evening",
+  "obstacle": "every night ends, and neither says the words",
+  "turn": "the rain: he gives her his side of the umbrella",
+  "ending": "the same balcony, this time without fear",
+  "thread": "their joined hands"
+ },
+ "cast": [
+  {
+   "id": "maya",
+   "name": "Maya",
+   "sex": "woman",
+   "age": 24,
+   "look": "Bangladeshi, soft oval face, large dark eyes, long wavy black hair, small gold earrings",
+   "clothes": "a teal cotton kameez with a light scarf"
+  },
+  {
+   "id": "arif",
+   "name": "Arif",
+   "sex": "man",
+   "age": 27,
+   "look": "Bangladeshi, calm square face, dark eyes, short wavy black hair, trimmed beard",
+   "clothes": "a dark blue jacket over a white shirt"
+  }
+ ],
+ "places": [
+  {
+   "id": "balcony",
+   "name": "Balcony",
+   "look": "a rooftop balcony with palms in clay pots and small warm lamps on the rail, the night city far behind, dark blue sky"
+  },
+  {
+   "id": "garden",
+   "name": "Garden",
+   "look": "an open garden cafe under hanging plants, a small wooden table, woven lamps, blue night behind"
+  },
+  {
+   "id": "river",
+   "name": "River",
+   "look": "a stone path beside a wide city river, an arched bridge with lamps, still water, blue dusk"
+  },
+  {
+   "id": "field",
+   "name": "Field",
+   "look": "a dark open meadow between trees with small lights, a sky full of stars above"
+  },
+  {
+   "id": "hill",
+   "name": "Hill",
+   "look": "a wooden bench on a hill above slow morning mist, violet sky before sunrise"
+  },
+  {
+   "id": "street",
+   "name": "Street",
+   "look": "a narrow old street in soft rain, wet stones, warm lamps out of focus"
+  },
+  {
+   "id": "lake",
+   "name": "Lake",
+   "look": "a wooden swing under a big tree beside a still lake, a full moon on the water"
+  },
+  {
+   "id": "sea",
+   "name": "Sea",
+   "look": "a wide quiet beach at sunset, long low waves, violet and gold clouds"
+  }
+ ],
+ "props": [],
+ "lines": [
+  {
+   "n": 1,
+   "start": 5.5,
+   "end": 9.5,
+   "text": "শহর জুড়ে আলো জ্বলে তোমার চোখের পাশে",
+   "refrain": null,
+   "means": "All the lights of the city are only the frame, your eyes are what I look at",
+   "feels": "wonder"
+  },
+  {
+   "n": 2,
+   "start": 10.0,
+   "end": 14.0,
+   "text": "একটি ফুলে কথা বলে মন যে কাছে আসে",
+   "refrain": null,
+   "means": "One small flower says what neither of us dares to say",
+   "feels": "shy hope"
+  },
+  {
+   "n": 3,
+   "start": 14.6,
+   "end": 18.6,
+   "text": "চলো হাঁটি নদীর ধারে হাতে রেখে হাত",
+   "refrain": 2,
+   "means": "Come, let us walk on together, slowly, not letting go",
+   "feels": "trust"
+  },
+  {
+   "n": 4,
+   "start": 19.0,
+   "end": 23.0,
+   "text": "তারার আলোয় ফুরিয়ে যাক আজকে সারা রাত",
+   "refrain": null,
+   "means": "Let this night never need to end",
+   "feels": "longing"
+  },
+  {
+   "n": 5,
+   "start": 27.5,
+   "end": 31.5,
+   "text": "বৃষ্টি এলে এক ছাতাতে দুজন ভিজে যাই",
+   "refrain": null,
+   "means": "When hard days come we share the little shelter we have",
+   "feels": "closeness"
+  },
+  {
+   "n": 6,
+   "start": 32.0,
+   "end": 36.0,
+   "text": "চাঁদের নিচে দোলনা দোলে আর তো কিছু নাই",
+   "refrain": null,
+   "means": "The two of us and the moon, nothing more is needed",
+   "feels": "peace"
+  },
+  {
+   "n": 7,
+   "start": 36.5,
+   "end": 40.5,
+   "text": "চলো হাঁটি নদীর ধারে হাতে রেখে হাত",
+   "refrain": 2,
+   "means": "The same walk again, now as a promise for life",
+   "feels": "certainty"
+  }
+ ],
+ "shots": [
+  {
+   "n": 1,
+   "start": 0.0,
+   "end": 5.38,
+   "lines": [],
+   "energy": 1.0,
+   "size": "wide",
+   "move": "in",
+   "place": "balcony",
+   "time": "night, warm lamps",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Maya and Arif stand by the rail holding hands for the first time and forget the city behind them",
+   "motion": "Her scarf lifts in the wind, his thumb moves over her hand",
+   "why": "we meet them and the wish: to stay like this",
+   "make": "clip"
+  },
+  {
+   "n": 2,
+   "start": 5.38,
+   "end": 9.88,
+   "lines": [
+    1
+   ],
+   "energy": 0.87,
+   "size": "medium",
+   "move": "still",
+   "place": "balcony",
+   "time": "night, warm lamps",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Maya looks up at Arif, a small smile begins and she does not look away",
+   "motion": "She breathes in and smiles, lamps glow softly behind",
+   "why": "the lights are only the frame for her eyes",
+   "make": "clip"
+  },
+  {
+   "n": 3,
+   "start": 9.88,
+   "end": 14.48,
+   "lines": [
+    2
+   ],
+   "energy": 0.63,
+   "size": "close",
+   "move": "in",
+   "place": "garden",
+   "time": "night, woven lamps",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Arif holds out a white flower and Maya takes the stem with careful fingers",
+   "motion": "Her fingers close around the stem, leaves move a little",
+   "why": "the flower speaks for him",
+   "make": "clip"
+  },
+  {
+   "n": 4,
+   "start": 14.48,
+   "end": 18.88,
+   "lines": [
+    3
+   ],
+   "energy": 0.55,
+   "size": "medium",
+   "move": "still",
+   "place": "river",
+   "time": "blue dusk",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "They walk along the river path hand in hand, he slows down to keep her step",
+   "motion": "Two slow steps, light trembles on the water",
+   "why": "the walk that comes back at the end",
+   "make": "clip"
+  },
+  {
+   "n": 5,
+   "start": 18.88,
+   "end": 23.13,
+   "lines": [
+    4
+   ],
+   "energy": 0.56,
+   "size": "far",
+   "move": "in",
+   "place": "field",
+   "time": "deep night, stars",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Small under the great sky, the two stand still and look up together",
+   "motion": "Her dress and hair move in the night wind, stars twinkle",
+   "why": "a night that should not end",
+   "make": "clip"
+  },
+  {
+   "n": 6,
+   "start": 23.13,
+   "end": 27.38,
+   "lines": [],
+   "energy": 0.0,
+   "size": "medium",
+   "move": "still",
+   "place": "hill",
+   "time": "before sunrise",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Maya rests her head on his shoulder while the mist climbs the valley",
+   "motion": "Mist drifts slowly, she closes her eyes",
+   "why": "the music breathes, the night became morning",
+   "make": "clip"
+  },
+  {
+   "n": 7,
+   "start": 27.38,
+   "end": 31.88,
+   "lines": [
+    5
+   ],
+   "energy": 0.26,
+   "size": "over",
+   "move": "in",
+   "place": "street",
+   "time": "rain at dusk",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Seen from behind, they share one clear umbrella and he tilts it to her side",
+   "motion": "Rain runs down the umbrella, one slow step",
+   "why": "shelter shared in hard days",
+   "make": "clip"
+  },
+  {
+   "n": 8,
+   "start": 31.88,
+   "end": 36.38,
+   "lines": [
+    6
+   ],
+   "energy": 0.36,
+   "size": "wide",
+   "move": "still",
+   "place": "lake",
+   "time": "full moon",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "On the old swing they sit close without a word and watch the moon on the water",
+   "motion": "The swing moves a hand's width, fireflies drift",
+   "why": "nothing more is needed",
+   "make": "clip"
+  },
+  {
+   "n": 9,
+   "start": 36.38,
+   "end": 40.318,
+   "lines": [
+    7
+   ],
+   "energy": 0.18,
+   "size": "medium",
+   "move": "in",
+   "place": "sea",
+   "time": "sunset",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "By the sea they walk hand in hand as on the first evening, now without shyness",
+   "motion": "Waves roll in slowly, her scarf flies behind her",
+   "why": "the same walk, now a promise",
+   "make": "clip"
+  },
+  {
+   "n": 10,
+   "start": 40.318,
+   "end": 44.256,
+   "lines": [],
+   "energy": 0.41,
+   "size": "close",
+   "move": "still",
+   "place": "balcony",
+   "time": "night, warm lamps",
+   "cast": [
+    "maya",
+    "arif"
+   ],
+   "action": "Forehead to forehead on the balcony where it began, both with closed eyes",
+   "motion": "She puts her hand on his heart, both breathe slowly",
+   "why": "the circle closes",
+   "make": "clip"
+  }
+ ]
+}

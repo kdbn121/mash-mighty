@@ -1,11 +1,11 @@
 # MASH-mighty
 
-![329 skills. One wins. Written in blue and fire coloured glass over a structure of broken glass](assets/media/hero.webp)
+![330 skills. One wins. Written in blue and fire coloured glass over a structure of broken glass](assets/media/hero.webp)
 
 **The Triad toolkit for AI agents: short answers, proven playbooks, best skill wins.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Skills](https://img.shields.io/badge/skills-329-6366f1)
+![Skills](https://img.shields.io/badge/skills-330-6366f1)
 ![Agents](https://img.shields.io/badge/agents-77-38bdf8)
 ![Commands](https://img.shields.io/badge/commands-120-22c55e)
 
@@ -25,7 +25,7 @@ Turn the sound on. 52 seconds. The search page is the real one, with real clicks
 | Stage | What it does |
 |---|---|
 | **1. MASHWOOD** (always first) | Shortest reply that keeps every fact, error, path, number and command. Levels: TIGHT, STANDARD, BARE. |
-| **2. FORGE** | Picks the right tool from 329 skills, 77 agents and 120 commands. |
+| **2. FORGE** | Picks the right tool from 330 skills, 77 agents and 121 commands. |
 | **3. SELECT** | Compares that pick with every other skill, plugin and tool the agent has (fit, access, freshness, depth, cost). The best one wins. |
 
 Every reply opens with a trace, so you see what ran:
@@ -34,7 +34,13 @@ Every reply opens with a trace, so you see what ran:
 Triad: MASHWOOD bare > FORGE nextjs-build-fix > SELECT nextjs-build-fix
 ```
 
-## New: karaoke videos in the Dol Dol style
+## New: one long AI film from free short clips
+
+![Bangla lyrics filling with gold over a painted couple, a gold dot over the sung word](assets/media/micro-video.webp)
+
+`/mash-mighty:mash-ai-micro-video-creator` takes an idea, lyrics or an .srt, finds the meaning, and writes the story, the people and a prompt for every shot in Google Flow. It plans the free credits by day, keeps faces and rooms the same, sorts your clips and joins them. Songs get the golden marker, dramas get plain subtitles. [Its own page with film](https://github.com/kdbn121/mash-ai-micro-video-creator). The pictures here are stand-ins for Flow clips, song and words are invented.
+
+## Karaoke videos in the Dol Dol style
 
 ![A golden title over a night lake, then lyrics filling with gold over a painted couple](assets/media/dol-dol.webp)
 
@@ -67,15 +73,15 @@ node demo/playground.mjs     # then open http://localhost:4327
 
 ## What's inside
 
-![180 stack skills, 147 task skills, 2 core skills, 77 agents, 120 commands, 4 hooks](assets/media/signs/inside.jpg)
+![180 stack skills, 148 task skills, 2 core skills, 77 agents, 121 commands, 4 hooks](assets/media/signs/inside.jpg)
 
 | Part | Count | Highlights |
 |---|---|---|
 | Stack skills | 180 | patterns, review, testing and build-fix for 45 stacks: TypeScript, React, Next.js, Vue, Angular, Svelte, Node, NestJS, Python, Django, FastAPI, Flask, Tkinter, PyTorch, pandas, Spring, Kotlin, Swift, Flutter, React Native, Go, Rust, C/C++, .NET, Laravel, Rails, PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase, Docker, Kubernetes, Terraform, GitHub Actions, AWS, Vercel, Tailwind, Electron, MATLAB, LaTeX |
-| Task skills | 147 | **mash-tube-font-doldoldolini-style (new)**, **mash-tube-glass-effect-promo**, **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
+| Task skills | 148 | **mash-ai-micro-video-creator (new)**, **mash-tube-font-doldoldolini-style**, **mash-tube-glass-effect-promo**, **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
 | Core skills | 2 | `mash-mighty` (Triad router), `mashwood-mode` |
 | Agents | 77 | 45 stack reviewers + 32 specialists (architect, security guardian, video producer, subtitle specialist, web builder, research scientist, academic editor, grant advisor and more) |
-| Commands | 120 | `check-STACK` (build + tests + review), `start-TASK` (launch a workflow), `mash-tube-glass-effect-promo` and `mash-tube-font-doldoldolini-style` |
+| Commands | 121 | `check-STACK` (build + tests + review), `start-TASK` (launch a workflow), `mash-tube-glass-effect-promo`, `mash-tube-font-doldoldolini-style` and `mash-ai-micro-video-creator` |
 | Hooks | 4 | Triad reminder each prompt, shell safety guard (blocks disk wipes, asks before force-push or DROP), secret scan after file edits |
 
 Full list: [`skills/mash-mighty/references/catalog.md`](skills/mash-mighty/references/catalog.md)
@@ -127,6 +133,7 @@ Copy `skills/mash-mighty` (and optionally `skills/mashwood-mode`) into your agen
 | `/mash-mighty:start-one-prompt-website bakery in Leeds` | Complete responsive site |
 | `/mash-mighty:check-nextjs` | Build, tests and review for a Next.js app |
 | `/mash-mighty:mash-tube-glass-effect-promo my app` | A glass promo film with your real screen, a moving mouse and your own music |
+| `/mash-mighty:mash-ai-micro-video-creator lyrics.srt song.mp3` | An AI music video or micro drama from free short clips |
 | `/mash-mighty:mash-tube-font-doldoldolini-style song.mp3` | A karaoke video in the Dol Dol style, with characters that fit the lyrics |
 | `/mash-mighty:start-search-console-questions mysite.com` | Question regex + ranked content plan from real Google queries |
 | `/mash-mighty:start-animated-premium-website law firm in Manchester` | Agency-level animated site, deploy-ready |
@@ -143,9 +150,9 @@ Copy `skills/mash-mighty/references/project-profiles-template.md` to `project-pr
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
-skills/           329 skills (one folder each, SKILL.md inside)
+skills/           330 skills (one folder each, SKILL.md inside)
 agents/           77 agents
-commands/         120 commands
+commands/         121 commands
 hooks/            hooks.json
 scripts/hooks/    triad-context.js, guard-bash.js, secret-scan.js
 assets/media/     film and moving pictures
