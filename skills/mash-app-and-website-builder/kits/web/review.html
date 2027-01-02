@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;height:100dvh;display:grid;grid-template:auto 1fr/270px 1fr;background:#15181d;color:#eceef2;font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 18px;border-bottom:1px solid #2c3139}
+header strong{font-size:17px;margin-right:auto}header small{color:#a5adba;font-weight:400;margin-left:8px;font-size:14px}
+.seg{display:flex;gap:2px;background:#20252c;border-radius:9px;padding:3px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:38px;padding:6px 14px;border-radius:7px}
+button:hover{background:#2c323b}button[aria-pressed=true]{background:#eceef2;color:#15181d;font-weight:600}
+:focus-visible{outline:3px solid #7ab8ff;outline-offset:2px}
+aside{border-right:1px solid #2c3139;overflow-y:auto;padding:16px 12px}
+aside h2{font-size:14px;color:#a5adba;font-weight:600;margin:22px 8px 6px}aside h2:first-child{margin-top:0}
+#list button{display:block;width:100%;text-align:left}aside ul{margin:0;padding:0 8px 0 24px}aside li{margin-bottom:8px;color:#ccd2dc;overflow-wrap:anywhere}
+#stage{overflow:auto;display:grid;place-items:center;padding:20px;background:#0e1014}
+#box{background:#fff;overflow:hidden;box-shadow:0 20px 60px #0009;transform-origin:center}
+#box.phone{border-radius:44px;border:11px solid #2b3038}#box.tablet{border-radius:26px;border:14px solid #2b3038}#box.wide{border-radius:8px}
+iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:800px){body{grid-template:auto auto 1fr/1fr}aside{border:0;border-bottom:1px solid #2c3139;max-height:130px}#stage{padding:10px}}
+</style>
+</head>
+<body>
+<header><strong id="name"></strong><div class="seg" id="part"></div><div class="seg" id="size"></div><div class="seg" id="theme"></div></header>
+<aside><h2>Pages</h2><div id="list"></div><div id="notes"></div></aside>
+<div id="stage"><div id="box"><iframe id="view" title="Preview" sandbox="allow-scripts allow-forms allow-popups"></iframe></div></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id), view = $('view'), now = { part: Object.keys(D.docs)[0], size: '', theme: 'light', at: '' };
+const SIZES = { phone: ['Phone', 390, 844], tablet: ['Tablet', 820, 1100], wide: ['Computer', 1360, 850] };
+const label = (el, t) => { el.textContent = t; return el; };
+label($('name'), D.name).append(label(document.createElement('small'), D.version + ' review'));
+function seg(id, rows, pick) { $(id).replaceChildren(...rows.map(([k, t]) => { const b = label(document.createElement('button'), t); b.dataset.k = k; b.onclick = () => pick(k); return b; })); }
+const press = (id, k) => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+function fit() { const [, w, h] = SIZES[now.size], s = $('stage'), f = now.size === 'wide' ? 0 : 28, k = Math.min(1, (s.clientWidth - 40) / (w + f), (s.clientHeight - 40) / (h + f)); const b = $('box'); b.className = now.size;
+  b.style.cssText = `width:${w + f}px;height:${h + f}px;transform:scale(${k});margin:${-(h + f) * (1 - k) / 2}px ${-(w + f) * (1 - k) / 2}px`; press('size', now.size); }
+const size = k => { now.size = k; fit(); };
+const say = m => view.contentWindow.postMessage(m, '*');
+const theme = k => { now.theme = k; press('theme', k); say({ mashTheme: k }); };
+function part(k) { now.part = k; press('part', k); seg('list', D.lists[k], p => say({ mashGo: p })); size(k === 'app' ? 'phone' : innerWidth < 800 ? 'phone' : 'wide'); view.srcdoc = D.docs[k]; }
+view.onload = () => say({ mashTheme: now.theme });
+addEventListener('message', e => { if (e.source === view.contentWindow && e.data && e.data.mashAt) { now.at = e.data.mashAt; press('list', now.at); } });
+seg('part', Object.keys(D.docs).map(k => [k, k === 'app' ? 'App' : 'Website']), part); $('part').hidden = Object.keys(D.docs).length < 2;
+seg('size', Object.entries(SIZES).map(([k, v]) => [k, v[0]]), size); seg('theme', [['light', 'Light'], ['dark', 'Dark']], theme);
+for (const [t, rows] of [['Still to do', D.todo], ['I assumed', D.assumed]]) if (rows.length) { const ul = document.createElement('ul'); ul.append(...rows.map(r => label(document.createElement('li'), r))); $('notes').append(label(document.createElement('h2'), t), ul); }
+addEventListener('resize', fit); part(now.part); theme('light');
+</script>
+</body>
+</html>

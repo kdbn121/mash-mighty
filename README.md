@@ -1,13 +1,13 @@
 # MASH-mighty
 
-![330 skills. One wins. Written in blue and fire coloured glass over a structure of broken glass](assets/media/hero.webp)
+![331 skills. One wins. Written in blue and fire coloured glass over a structure of broken glass](assets/media/hero.webp)
 
 **The Triad toolkit for AI agents: short answers, proven playbooks, best skill wins.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Skills](https://img.shields.io/badge/skills-330-6366f1)
+![Skills](https://img.shields.io/badge/skills-331-6366f1)
 ![Agents](https://img.shields.io/badge/agents-77-38bdf8)
-![Commands](https://img.shields.io/badge/commands-120-22c55e)
+![Commands](https://img.shields.io/badge/commands-122-22c55e)
 
 <!-- film:start -->
 ## Watch it
@@ -25,7 +25,7 @@ Turn the sound on. 52 seconds. The search page is the real one, with real clicks
 | Stage | What it does |
 |---|---|
 | **1. MASHWOOD** (always first) | Shortest reply that keeps every fact, error, path, number and command. Levels: TIGHT, STANDARD, BARE. |
-| **2. FORGE** | Picks the right tool from 330 skills, 77 agents and 121 commands. |
+| **2. FORGE** | Picks the right tool from 331 skills, 77 agents and 122 commands. |
 | **3. SELECT** | Compares that pick with every other skill, plugin and tool the agent has (fit, access, freshness, depth, cost). The best one wins. |
 
 Every reply opens with a trace, so you see what ran:
@@ -34,7 +34,13 @@ Every reply opens with a trace, so you see what ran:
 Triad: MASHWOOD bare > FORGE nextjs-build-fix > SELECT nextjs-build-fix
 ```
 
-## New: one long AI film from free short clips
+## New: website and apps from one plan
+
+![An invented bakery: its website, then an order in its app, tap by tap](assets/media/app-builder.webp)
+
+`/mash-mighty:mash-app-and-website-builder` turns an idea into a website, a phone app or both. You click through one review page first. After your yes, the same plan becomes a website, a web app, an Expo app and a Flutter app with the same look. [Its own page with film](https://github.com/kdbn121/mash-app-and-website-builder). The bakery is invented.
+
+## One long AI film from free short clips
 
 ![Bangla lyrics filling with gold over a painted couple, a gold dot over the sung word](assets/media/micro-video.webp)
 
@@ -73,15 +79,15 @@ node demo/playground.mjs     # then open http://localhost:4327
 
 ## What's inside
 
-![180 stack skills, 148 task skills, 2 core skills, 77 agents, 121 commands, 4 hooks](assets/media/signs/inside.jpg)
+![180 stack skills, 149 task skills, 2 core skills, 77 agents, 122 commands, 4 hooks](assets/media/signs/inside.jpg)
 
 | Part | Count | Highlights |
 |---|---|---|
 | Stack skills | 180 | patterns, review, testing and build-fix for 45 stacks: TypeScript, React, Next.js, Vue, Angular, Svelte, Node, NestJS, Python, Django, FastAPI, Flask, Tkinter, PyTorch, pandas, Spring, Kotlin, Swift, Flutter, React Native, Go, Rust, C/C++, .NET, Laravel, Rails, PostgreSQL, MySQL, MongoDB, Redis, Prisma, Supabase, Firebase, Docker, Kubernetes, Terraform, GitHub Actions, AWS, Vercel, Tailwind, Electron, MATLAB, LaTeX |
-| Task skills | 148 | **mash-ai-micro-video-creator (new)**, **mash-tube-font-doldoldolini-style**, **mash-tube-glass-effect-promo**, **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
+| Task skills | 149 | **mash-app-and-website-builder (new)**, **mash-ai-micro-video-creator**, **mash-tube-font-doldoldolini-style**, **mash-tube-glass-effect-promo**, **text-to-video, auto-video-edit, bangla-music-subtitles, one-prompt-website, animated-premium-website, search-console-questions, design-director**, reels, storyboards, ffmpeg recipes, code review, security audit, deploy, RAG, agents, literature review, reviewer responses, pitch decks, pricing, social calendars, Bangla Unicode and translation, PDFs, CVs, lesson plans and more |
 | Core skills | 2 | `mash-mighty` (Triad router), `mashwood-mode` |
 | Agents | 77 | 45 stack reviewers + 32 specialists (architect, security guardian, video producer, subtitle specialist, web builder, research scientist, academic editor, grant advisor and more) |
-| Commands | 121 | `check-STACK` (build + tests + review), `start-TASK` (launch a workflow), `mash-tube-glass-effect-promo`, `mash-tube-font-doldoldolini-style` and `mash-ai-micro-video-creator` |
+| Commands | 122 | `check-STACK` (build + tests + review), `start-TASK` (launch a workflow), `mash-tube-glass-effect-promo`, `mash-tube-font-doldoldolini-style`, `mash-ai-micro-video-creator` and `mash-app-and-website-builder` |
 | Hooks | 4 | Triad reminder each prompt, shell safety guard (blocks disk wipes, asks before force-push or DROP), secret scan after file edits |
 
 Full list: [`skills/mash-mighty/references/catalog.md`](skills/mash-mighty/references/catalog.md)
@@ -94,6 +100,7 @@ The toolkit itself is text files, so Claude needs nothing extra. Some skills and
 |---|---|
 | [Git](https://git-scm.com/downloads) | copying the repo with `git clone` |
 | [Node.js 18 or newer](https://nodejs.org) | the safety hooks and the demo page |
+| [Python 3.10 or newer](https://www.python.org/downloads/) and `pip install pillow` | the app and website builder. Expo apps also need Node.js, Flutter apps [Flutter](https://docs.flutter.dev/get-started/install) |
 | [Python 3.10 or newer](https://www.python.org/downloads/) and ffmpeg (`winget install Gyan.FFmpeg`, `brew install ffmpeg`) | the two video skills. Then `pip install -r requirements.txt` in the skill's folder |
 
 ## Install
@@ -133,6 +140,7 @@ Copy `skills/mash-mighty` (and optionally `skills/mashwood-mode`) into your agen
 | `/mash-mighty:start-one-prompt-website bakery in Leeds` | Complete responsive site |
 | `/mash-mighty:check-nextjs` | Build, tests and review for a Next.js app |
 | `/mash-mighty:mash-tube-glass-effect-promo my app` | A glass promo film with your real screen, a moving mouse and your own music |
+| `/mash-mighty:mash-app-and-website-builder my bakery, green` | One page to click through, then website and apps |
 | `/mash-mighty:mash-ai-micro-video-creator lyrics.srt song.mp3` | An AI music video or micro drama from free short clips |
 | `/mash-mighty:mash-tube-font-doldoldolini-style song.mp3` | A karaoke video in the Dol Dol style, with characters that fit the lyrics |
 | `/mash-mighty:start-search-console-questions mysite.com` | Question regex + ranked content plan from real Google queries |
@@ -150,9 +158,9 @@ Copy `skills/mash-mighty/references/project-profiles-template.md` to `project-pr
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
-skills/           330 skills (one folder each, SKILL.md inside)
+skills/           331 skills (one folder each, SKILL.md inside)
 agents/           77 agents
-commands/         121 commands
+commands/         122 commands
 hooks/            hooks.json
 scripts/hooks/    triad-context.js, guard-bash.js, secret-scan.js
 assets/media/     film and moving pictures

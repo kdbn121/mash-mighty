@@ -6,8 +6,8 @@
     {
       "name": "mash-mighty",
       "source": "./",
-      "description": "MASHWOOD output first, FORGE playbooks, SELECT the best skill. 330 skills, 77 agents, 121 commands, safety hooks.",
-      "version": "1.5.0",
+      "description": "MASHWOOD output first, FORGE playbooks, SELECT the best skill. 331 skills, 77 agents, 122 commands, safety hooks.",
+      "version": "1.6.0",
       "author": { "name": "MASH" },
       "license": "MIT",
       "category": "productivity"

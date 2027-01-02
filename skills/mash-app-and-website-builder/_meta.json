@@ -1,0 +1,56 @@
+{
+  "author": "MASHWOOD CREATIONS",
+  "capabilities": [
+    "app-plan",
+    "clickable-review",
+    "website",
+    "web-app",
+    "expo-app",
+    "flutter-app",
+    "themes",
+    "browser-check",
+    "code-audit",
+    "launch-guide",
+    "mcp-server"
+  ],
+  "category": "development",
+  "created_at": "2027-01-02",
+  "description": "Plan, design, build, check and launch websites and apps from one plan: clickable review first, then website, installable web app, Expo and Flutter with the same look, plus themes, code audit and launch guides.",
+  "entry": "SKILL.md",
+  "id": 0,
+  "license": "MIT",
+  "name": "mash-app-and-website-builder",
+  "platform": "minimax",
+  "references": [
+    "references/choose.md",
+    "references/screens.md",
+    "references/design.md",
+    "references/content.md",
+    "references/expo.md",
+    "references/flutter.md",
+    "references/native.md",
+    "references/backend.md",
+    "references/visual-builders.md",
+    "references/launch.md"
+  ],
+  "scripts": [
+    "scripts/builder.py"
+  ],
+  "tags": [
+    "app",
+    "website",
+    "flutter",
+    "react-native",
+    "expo",
+    "android",
+    "ios",
+    "prototype",
+    "design",
+    "launch",
+    "bangla",
+    "mash"
+  ],
+  "updated_at": 1798848000000,
+  "validation_status": "ready",
+  "version": "1.0.0"
+}

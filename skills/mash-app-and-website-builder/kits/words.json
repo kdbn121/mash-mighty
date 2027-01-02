@@ -1,0 +1,14 @@
+{
+ "en": {"skip": "Skip to content", "menu": "Menu", "theme": "Dark colours", "back": "Back", "close": "Close", "search": "Search", "found": "%d found", "none": "Nothing found",
+  "need": "Please fill this in", "tick": "Please tick this to go on", "email": "This is not a full email address", "short": "Use at least 10 letters, numbers or signs", "choose": "Choose a day and a time first",
+  "wait": "One moment", "fail": "That did not work. Check your connection and try again.", "nopass": "Email or password is not right", "noform": "Preview: this form is not connected yet, nothing was sent",
+  "nologin": "Preview: sign in is not connected yet", "mail": "Email", "pass": "Password", "newpass": "New password", "name": "Name", "show": "Show password", "login": "Sign in", "signup": "Create account",
+  "forgot": "Forgot password?", "reset": "Send me a link", "resetdone": "If this address has an account, a link is on its way.", "have": "I have an account", "nohave": "Create an account", "day": "Day", "time": "Time",
+  "less": "One less", "more": "One more", "total": "Total", "send": "Send", "map": "Open the map", "version": "Version", "notfound": "This page is not here", "home": "Go to the start", "pick": "Please choose", "optional": "optional", "loading": "Loading", "retry": "Try again"},
+ "bn": {"skip": "মূল অংশে যান", "menu": "মেনু", "theme": "গাঢ় রং", "back": "ফিরে যান", "close": "বন্ধ করুন", "search": "খুঁজুন", "found": "%dটি পাওয়া গেছে", "none": "কিছু পাওয়া যায়নি",
+  "need": "এটি পূরণ করুন", "tick": "এগিয়ে যেতে টিক দিন", "email": "ইমেইল ঠিকানাটি সম্পূর্ণ নয়", "short": "কমপক্ষে ১০টি অক্ষর, সংখ্যা বা চিহ্ন দিন", "choose": "আগে দিন ও সময় বেছে নিন",
+  "wait": "একটু অপেক্ষা করুন", "fail": "কাজ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "nopass": "ইমেইল বা পাসওয়ার্ড ঠিক নয়", "noform": "প্রিভিউ: ফর্মটি এখনও যুক্ত হয়নি, কিছু পাঠানো হয়নি",
+  "nologin": "প্রিভিউ: সাইন ইন এখনও যুক্ত হয়নি", "mail": "ইমেইল", "pass": "পাসওয়ার্ড", "newpass": "নতুন পাসওয়ার্ড", "name": "নাম", "show": "পাসওয়ার্ড দেখুন", "login": "সাইন ইন", "signup": "অ্যাকাউন্ট খুলুন",
+  "forgot": "পাসওয়ার্ড ভুলে গেছেন?", "reset": "লিংক পাঠান", "resetdone": "এই ঠিকানায় অ্যাকাউন্ট থাকলে একটি লিংক পাঠানো হচ্ছে।", "have": "আমার অ্যাকাউন্ট আছে", "nohave": "নতুন অ্যাকাউন্ট খুলুন", "day": "দিন", "time": "সময়",
+  "less": "একটি কমান", "more": "একটি বাড়ান", "total": "মোট", "send": "পাঠান", "map": "ম্যাপ খুলুন", "version": "সংস্করণ", "notfound": "এই পাতাটি নেই", "home": "শুরুতে যান", "pick": "বেছে নিন", "optional": "ঐচ্ছিক", "loading": "লোড হচ্ছে", "retry": "আবার চেষ্টা করুন"}
+}
